@@ -11,5 +11,7 @@ jobs:
           echo "Env=PROD" >> $GITHUB_ENV
       - name: using variables
         run: |
-         echo $App_version=1.2
-         echo $Env   
+         echo "Application version is $App_version=1.2"
+         echo "Working environment is $Env"
+         
+            
