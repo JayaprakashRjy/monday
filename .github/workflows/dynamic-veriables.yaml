@@ -8,6 +8,5 @@ jobs:
       - name: seting variables
         run: |
           echo "App_version: 1.2" >>  $GITHUB_ENV
-          echo "Env: PROD" >> $GITHUB-ENV
+          echo "Env: PROD" >> $GITHUB_ENV
           ehco "My application running on $App_version version and the environment was $Env"
-          
