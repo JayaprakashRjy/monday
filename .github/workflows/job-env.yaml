@@ -1,0 +1,13 @@
+name: job level env
+on:
+  workflow_dispatch:
+jobs:
+ joblevel:
+  runs-on: ubuntu-latest
+  env:
+    ENV: QA
+    LEVEL: TWO
+  steps:
+    - name: Printing some other environment
+      run: echo "This is related to $ENV environment, and we are at level $LEVEL"
+          
