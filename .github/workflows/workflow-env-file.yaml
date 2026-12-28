@@ -1,0 +1,17 @@
+name: workflow based environment file
+on:
+  workflow_dispatch:
+env:
+  ENV: DEV
+  LEVEL: ONE
+jobs: 
+  workflow based env job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Printing my first workflow based env
+        run: echo "This is the $ENV environment at the $LEVEL level"
+
+        
+
+
+  
