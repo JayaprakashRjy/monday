@@ -1,0 +1,13 @@
+name: step level env
+on:
+  workflow_dispatch:
+jobs:
+  step-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print env
+        env:
+          ENV: PROD
+          LEVEL: THREE
+        run: echo "This is related to $ENV environment and we are the level $LEVEL"
+          
