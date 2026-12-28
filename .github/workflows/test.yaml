@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs: 
   my-test-job:
-    runs-on: uuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: echo "Printing current working dirctory"
         run: pwd 
