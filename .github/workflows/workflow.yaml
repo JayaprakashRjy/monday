@@ -5,7 +5,7 @@ env:
   ENV: DEV
   LEVEL: ONE
 jobs: 
-  workflow based env job:
+  workflow:
     runs-on: ubuntu-latest
     steps:
       - name: Printing my first workflow based env
