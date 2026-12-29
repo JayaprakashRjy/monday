@@ -1,0 +1,27 @@
+name: job based output-2026
+on: 
+  workflow_dispatch:
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    outputs:
+      OG-Movie: ${{ steps.job1id.outputs.OG}}
+      VAR-Movie: ${{ steps.job1id.outputs.VAR}}
+    id: job1id
+    steps:
+      - name: Defining the movies and heros
+        run: |
+          echo "OG=PavanKalyan" >> GITHUB_OUTPUT
+          echo "VAR=Maheshbabu" >> GITHUB_OUTPUT
+
+  job2:
+    runs-on: ubuntu-latest
+    needs: job1
+    steps:
+      - name: Printing the heros names
+        run: |
+          echo "The hero of OG Movie was ${{ needs.job1.outputs.OG-Movie}}"
+          echo "The hero of VAR Movie was ${{ needs.job1.outputs.VAR-Movie}}"
+          
+
