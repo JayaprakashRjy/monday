@@ -1,0 +1,17 @@
+name: step based output
+on:
+  workflow_dispatch:
+
+jobs:
+  step-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: maths values
+        id: maths
+        run: |
+          echo "x=100" >> $GITHUB_OUTPUT
+          echo "y=200" >> $GITHUB_OUTPUT
+      - name: printing the maths values
+        run: |
+          echo "The value of x is ${{ steps.maths.outputs.x}}"
+          echo "The value of y is ${{ steps.maths.outputs.y}}"
