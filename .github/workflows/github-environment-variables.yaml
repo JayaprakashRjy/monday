@@ -1,0 +1,11 @@
+name: github-environment-variables
+on: 
+  workflow_dispatch:
+jobs:
+  github-environment-variabes:
+    runs-on: ubuntu-latest
+    environment: prod 
+    steps:
+      - name: calling variables from github environment
+        run: echo "Our application environment is ${{ vars.ENV }}" and version is ${{ vars.VERSION}} and the current level is ${{ vars.LEVEL }}
+        
