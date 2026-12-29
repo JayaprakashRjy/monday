@@ -8,6 +8,6 @@ jobs:
       - name: Printing variables from the repository-variables
         run: |
          echo "Our application version is ${{ vars.VERSION }}"  
-         echo "At present our application was hosted on ${{ vars.ENV }}"
+         echo "At present our application was hosted on ${{ vars.ENV }} environment and the version is ${{ vars.VERSION }}"
 
 
