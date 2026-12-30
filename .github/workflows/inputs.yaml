@@ -24,7 +24,7 @@ jobs:
           echo "The application environment is: ${{ inputs.environment }} "
           echo "The application running on this verion: ${{ inputs.App-Version }}"
       - name: Verifying inputs conditions
-        if: inputs.environment == "prod"
+        if: inputs.environment == 'prod'
         run: |
           echo "This application was executed in prod"    
 
