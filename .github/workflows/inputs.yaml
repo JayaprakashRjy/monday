@@ -19,6 +19,8 @@ jobs:
   firstjob:
     runs-on: ubuntu-latest
     steps:
-      - name: Printing some random data
-        run: echo "Welcome to my GitHub Actions"
+      - name: Printing inputs data
+        run: |
+          echo "The application environment is: ${{ inputs.environment }} "
+          echo "The application running on this verion: ${{ inputs.App-Version }}"
 
