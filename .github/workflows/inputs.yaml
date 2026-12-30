@@ -2,29 +2,27 @@ name: Inputs
 on:
   workflow_dispatch:
     inputs:
-      environment: 
-        description: My Target environment to run the application
+      environment:
+        discription: My App environment
         type: choice
         options:
           - dev
           - qa
           - prod
-        default: qa
-      App-Version:
-        description: My Application Version
+        default: dev  
+      version:
+        description: my application version
         type: string
-        default: v23.45.87
+        default: 34.54   
 
-jobs:
-  firstjob:
+jobs: 
+  inouts-job:
     runs-on: ubuntu-latest
     steps:
-      - name: Printing inputs data
+      - name: Inputs data reading
         run: |
-          echo "The application environment is: ${{ inputs.environment }} "
-          echo "The application running on this verion: ${{ inputs.App-Version }}"
-      - name: Verifying inputs conditions
-        if: inputs.environment == 'prod'
-        run: |
-          echo "This application was executed in prod"    
-
+          echo "The application environment was ${{ inputs.environment }}"
+          echo "The application version is ${{ inputs.version }}"
+      - name: Conditional inputs scenario
+        if: The application environment == 'qa'
+        run: echo "The application environment was qa"    
