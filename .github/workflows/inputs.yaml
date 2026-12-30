@@ -1,0 +1,24 @@
+name: Inputs
+on:
+  workflow_dispatch:
+    inputs:
+      environment: 
+        description: My Target environment to run the application
+        type: choice
+        options:
+          - dev
+          - qa
+          - prod
+        default: qa
+      App-Version:
+        description: My Application Version
+        type: string
+        default: v23.45.87
+
+jobs:
+  firstjob:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Printing some random data
+        run: echo "Welcome to my GitHub Actions"
+
