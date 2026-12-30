@@ -24,5 +24,5 @@ jobs:
           echo "The application environment was ${{ inputs.environment }}"
           echo "The application version is ${{ inputs.version }}"
       - name: Conditional inputs scenario
-        if: The application environment == 'qa'
+        if: inputs.environment == 'qa'
         run: echo "The application environment was qa"    
