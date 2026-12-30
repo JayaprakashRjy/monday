@@ -6,7 +6,7 @@ jobs:
     xvaluejob:
         runs-on: ubuntu-latest
         outputs:
-            xvalue: ${{ steps.xid.ouyputs.x }}
+            xvalue: ${{ steps.xid.outputs.x }}
             xxvalue: ${{ steps.xxid.outputs.xx }}
         steps:
           -  name: Value of the x
@@ -38,5 +38,5 @@ jobs:
                echo "The value of x is ${{ needs.xvaluejob.outputs.xvalue }}"
                echo "The value of xx is ${{ needs.xvaluejob.outputs.xxvalue }}" 
                echo "The value of y is ${{ needs.yvaluejob.outputs.yvalue }}"
-               echo "The value of yy is ${{ needs.yvaluejon.outputs.yyvalue }}"        
+               echo "The value of yy is ${{ needs.yvaluejob.outputs.yyvalue }}"        
 
