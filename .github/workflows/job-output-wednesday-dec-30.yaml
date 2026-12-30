@@ -1,0 +1,42 @@
+name: job-output-wednesday
+on: 
+    workflow_dispatch:
+
+jobs:
+    xvaluejob:
+        runs-on: ubuntu-latest
+        outputs:
+            xvalue: ${{ steps.xid.ouyputs.x }}
+            xxvalue: ${{ steps.xxid.outputs.xx }}
+        steps:
+          -  name: Value of the x
+             id: xid
+             run: echo "x=11" >> $GITHUB_OUTPUT
+          -  name: Value of the xx
+             id: xxid
+             run: echo "xx=22" >> $GITHUB_OUTPUT
+    yvaluejob:
+        runs-on: ubuntu-latest
+        outputs: 
+            yvalue: ${{ steps.yid.outputs.y }}
+            yyvalue: ${{ steps.yyid.outputs.yy }}
+        steps:
+          -  name: Value of the y
+             id: yid
+             run: echo "y=3"  >> $GITHUB_OUTPUT
+          -  name: Value of the yy
+             id: yyid
+             run: echo "yy=33" >> $GITHUB_OUTPUT
+    valuesjob:
+        runs-on: ubuntu-latest
+        needs:
+          -  xvaluejob
+          -  yvaluejob
+        steps:
+          -  name: Printing of x and xx valuesjob
+             run: |
+               echo "The value of x is ${{ needs.xvaluejob.outputs.xvalue }}"
+               echo "The value of xx is ${{ needs.xvaluejob.outputs.xxvalue }}" 
+               echo "The value of y is ${{ needs.yvaluejob.outputs.yvalue }}"
+               echo "The value of yy is ${{ needs.yvaluejon.outputs.yyvalue }}"        
+
