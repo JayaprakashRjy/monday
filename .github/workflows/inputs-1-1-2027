@@ -1,0 +1,24 @@
+name: inputs-1-1-2027
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        discription: Application running environment
+        type: choice
+        options:
+          - development
+          - qa
+          - prod
+        default: development
+      version: 
+        description: The Application running version
+        type: string
+        default: 36.78.99
+jobs:
+  my-test-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Printing x and y values
+        run: |
+          echo "The value of x is 100"
+          echo "The value of y is 200"          
