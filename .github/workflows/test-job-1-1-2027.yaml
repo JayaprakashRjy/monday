@@ -1,0 +1,18 @@
+name: test-job-1-1-2027
+on:
+  workflow_dispatch:
+jobs:
+  test-job-1-1-1-2027:
+    runs-on: ubuntu-latest
+    outputs:
+      xvalue: ${{ steps.job1id.outputs.x}}
+    steps:
+      - name: The value of x
+        id: job1id
+        run: echo "x=1" >> $GITHUB_OUTPUT
+  test-job-2-1-1-2027:
+    runs-on: ubuntu-latest
+    needs: test-job-1-1-1-2027
+    steps:
+      - name: Printing the value of xvalue
+        run: echo "The value of x is ${{ needs.test-job-1-1-1-2027.outputs.xvalue}}"
